@@ -21,7 +21,7 @@ python3 --version
 ## 2. Depoyu alın
 
 ```bash
-git clone -b feature/pro-finance-platform https://github.com/KadirBerkayGok/bist-takip-sistemi.git
+git clone https://github.com/serratanis/bist-takip-sistemi.git
 cd bist-takip-sistemi
 ```
 
@@ -84,25 +84,24 @@ Güncel CSV'yi yeniden üretmek isterseniz önce `python veri/fiyat_cek.py` çal
 
 ## 5. Web bağlantısını yapılandırın
 
-Windows + SQL Express varsayılanı:
+Bağlantıyı yerel BistDB_Arkadas veritabanınıza göre ayarlayın. Aşağıdaki komutları depo kökünden çalıştırın.
 
-```text
-Server=localhost\SQLEXPRESS;Database=BistDB_Arkadas;Trusted_Connection=True;TrustServerCertificate=True;
+Windows ve SQL Express üzerinde Windows kimlik doğrulaması kullanıyorsanız:
+
+```powershell
+dotnet user-secrets set --project web/BistWeb/BistWeb "ConnectionStrings:Bist" "Server=localhost\SQLEXPRESS;Database=BistDB_Arkadas;Trusted_Connection=True;TrustServerCertificate=True;"
 ```
 
-SQL kullanıcı adı/parolası kullanıyorsanız User Secrets tercih edin:
+SQL kullanıcı adı ve parola kullanıyorsanız:
 
 ```bash
-cd web/BistWeb/BistWeb
-dotnet user-secrets set "ConnectionStrings:Bist" "Server=localhost,1433;Database=BistDB_Arkadas;User Id=sa;Password=<SA_PASSWORD>;TrustServerCertificate=True;"
+dotnet user-secrets set --project web/BistWeb/BistWeb "ConnectionStrings:Bist" "Server=localhost,1433;Database=BistDB_Arkadas;User Id=sa;Password=<SA_PASSWORD>;TrustServerCertificate=True;"
 ```
 
 ## 6. Uygulamayı başlatın
 
 ```bash
-cd web/BistWeb/BistWeb
-dotnet restore
-dotnet run
+dotnet run --project web/BistWeb/BistWeb
 ```
 
 Uygulama: `http://localhost:5229/Giris`

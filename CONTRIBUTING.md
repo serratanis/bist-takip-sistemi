@@ -9,9 +9,8 @@
 5. Pull request açın.
 
 ```bash
-git fetch origin
-git switch feature/pro-finance-platform
-git pull
+git switch main
+git pull --ff-only origin main
 git switch -c feature/kisa-aciklama
 ```
 

@@ -14,6 +14,8 @@ Gerçek OHLC verilerini, teknik analizi ve sanal portföy deneyimini tek bir ça
 <p>
   <a href="#-platformu-keşfedin"><strong>Ürün turu</strong></a>
   ·
+  <a href="#projeye-katkım"><strong>Projeye katkım</strong></a>
+  ·
   <a href="#-hızlı-başlangıç"><strong>Hızlı başlangıç</strong></a>
   ·
   <a href="docs/KURULUM.md"><strong>Kurulum</strong></a>
@@ -26,6 +28,14 @@ Gerçek OHLC verilerini, teknik analizi ve sanal portföy deneyimini tek bir ça
 <sub>Mum grafik · canlı piyasa · sanal işlem · fiyat alarmı</sub>
 
 </div>
+
+## Projeye katkım
+
+Marmara Üniversitesi Veritabanı Yönetim Sistemleri dersi için bu projeyi **Kadir Berkay Gök** ve **Hüda Nur Çiçek** ile birlikte geliştirdim. Bu depo kişisel portföy kopyam. [Orijinal ekip deposuna](https://github.com/KadirBerkayGok/bist-takip-sistemi) da ulaşabilirsiniz.
+
+- **Grafik terminali ve müşteri ekranları:** OHLC mum grafiğini, hacim ve teknik göstergelerin sunumunu, sanal işlem, izleme listesi ve alarm ekranlarını geliştirdim.
+- **GitHub ve dokümantasyon:** Hareketli ürün tanıtımını, ekran galerisini, kurulum ve mimari rehberlerini hazırladım.
+- **Final raporu:** Rapor için ileri seviye [SQL sorgularını](sql-test/16_final_rapor_sorgulari.sql) depoya ekledim. Tablolar, [ER diyagramı](rapor/diagramlar/BIST_ER_Final.png) ve sanal alımın transaction akışı üzerine sunum hazırladım.
 
 ## ✨ Neyi farklı yapıyor?
 
@@ -52,6 +62,8 @@ Gerçek OHLC verilerini, teknik analizi ve sanal portföy deneyimini tek bir ça
 ### Teknik analiz terminali
 
 Bir hisse seçildiğinde fiyat hareketi, hacim ve göstergeler aynı grafik üzerinde incelenebilir. Dönem seçimiyle görünüm değişir; AL/SAT noktaları geçmiş fiyatların üzerinde gösterilir.
+
+![OHLC mum grafiği, hacim ve teknik göstergeler](docs/images/grafik-terminali.jpg)
 
 ### Her saniye yenilenen piyasa ekranı
 
@@ -112,20 +124,17 @@ Entity Framework kullanılmaz. Veri erişimi parametreli SQL komutlarıyla; anal
 ## 🚀 Hızlı başlangıç
 
 ~~~bash
-git clone -b feature/pro-finance-platform https://github.com/KadirBerkayGok/bist-takip-sistemi.git
-cd bist-takip-sistemi/web/BistWeb/BistWeb
-dotnet restore
-dotnet run
+git clone https://github.com/serratanis/bist-takip-sistemi.git
+cd bist-takip-sistemi
 ~~~
 
-Uygulama: [http://localhost:5229/Giris](http://localhost:5229/Giris)
+İlk çalıştırmadan önce [kurulum rehberindeki](docs/KURULUM.md) SQL dosyalarıyla <code>BistDB_Arkadas</code> geliştirme veritabanını oluşturun, fiyat geçmişini yükleyin ve bağlantıyı yapılandırın. Ardından depo kökünden çalıştırın:
 
-| Rol | Kullanıcı adı | Şifre |
-|---|---|---|
-| Yönetici | <code>yonetici</code> | <code>yonetici123</code> |
-| Müşteri | <code>ahmet_kaya</code> | <code>1234</code> |
+~~~bash
+dotnet run --project web/BistWeb/BistWeb
+~~~
 
-Veritabanını ilk kez hazırlıyorsanız güvenli SQL sırasını ve bağlantı ayarlarını [kurulum rehberinden](docs/KURULUM.md) uygulayın. Proje yalnızca <code>BistDB_Arkadas</code> geliştirme veritabanını hedefler.
+[Yerel giriş ekranını açın](http://localhost:5229/Giris).
 
 ## 📚 Daha fazla bilgi
 
